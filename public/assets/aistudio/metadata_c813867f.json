@@ -1,0 +1,6 @@
+{
+  "name": "Turno Caótico",
+  "description": "Party game cooperativo de fábrica e logística: produza, armazene, entregue e distribua cargas com Lumi e Beni.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

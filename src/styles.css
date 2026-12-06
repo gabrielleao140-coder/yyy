@@ -1,0 +1,244 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * TURNO CAÓTICO — industrial "chão de fábrica" design system.
+ * Graphite steel surfaces, safety-yellow primary, signal orange accent,
+ * dock colours (azul / laranja) as first-class tokens.
+ */
+
+@theme inline {
+  --font-display: "Big Shoulders Display", "Barlow Condensed", sans-serif;
+  --font-sans: "Barlow", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-success: var(--success);
+  --color-vip: var(--vip);
+  --color-dock-azul: var(--dock-azul);
+  --color-dock-laranja: var(--dock-laranja);
+  --color-steel: var(--steel);
+  --color-steel-light: var(--steel-light);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+}
+
+:root {
+  --radius: 0.5rem;
+  --background: oklch(0.19 0.018 240);
+  --foreground: oklch(0.96 0.012 90);
+  --card: oklch(0.24 0.02 238);
+  --card-foreground: oklch(0.96 0.012 90);
+  --popover: oklch(0.24 0.02 238);
+  --popover-foreground: oklch(0.96 0.012 90);
+  --primary: oklch(0.86 0.17 92);
+  --primary-foreground: oklch(0.2 0.02 240);
+  --secondary: oklch(0.31 0.025 235);
+  --secondary-foreground: oklch(0.94 0.01 90);
+  --muted: oklch(0.28 0.02 238);
+  --muted-foreground: oklch(0.72 0.02 235);
+  --accent: oklch(0.72 0.19 50);
+  --accent-foreground: oklch(0.18 0.02 240);
+  --destructive: oklch(0.64 0.22 27);
+  --destructive-foreground: oklch(0.98 0 0);
+  --success: oklch(0.78 0.17 150);
+  --vip: oklch(0.84 0.16 82);
+  --dock-azul: oklch(0.66 0.15 245);
+  --dock-laranja: oklch(0.75 0.17 55);
+  --steel: oklch(0.36 0.025 235);
+  --steel-light: oklch(0.5 0.025 235);
+  --border: oklch(0.38 0.025 235);
+  --input: oklch(0.38 0.025 235);
+  --ring: oklch(0.86 0.17 92);
+
+  --hazard: repeating-linear-gradient(
+    -45deg,
+    var(--primary) 0 12px,
+    var(--primary-foreground) 12px 24px
+  );
+  --plate: linear-gradient(180deg, oklch(0.29 0.022 238), oklch(0.23 0.02 240));
+  --shadow-plate: 0 1px 0 oklch(1 0 0 / 8%) inset, 0 10px 30px -10px oklch(0 0 0 / 60%);
+  --glow-primary: 0 0 0 2px var(--primary), 0 8px 30px -6px oklch(0.86 0.17 92 / 55%);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+  html,
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+  }
+}
+
+@utility font-display {
+  font-family: var(--font-display);
+  letter-spacing: 0.01em;
+}
+
+@utility hazard-stripes {
+  background-image: var(--hazard);
+}
+
+@utility plate {
+  background-image: var(--plate);
+  box-shadow: var(--shadow-plate);
+  border: 1px solid var(--color-border);
+}
+
+@utility glow-primary {
+  box-shadow: var(--glow-primary);
+}
+
+@utility tabular {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+@layer components {
+  .btn-industrial {
+    @apply inline-flex items-center justify-center gap-2 rounded-md px-5 py-3 font-display text-xl font-extrabold uppercase tracking-wide transition-all duration-150;
+    background: var(--color-primary);
+    color: var(--color-primary-foreground);
+    box-shadow:
+      0 4px 0 oklch(0.6 0.14 80),
+      0 10px 24px -8px oklch(0.86 0.17 92 / 50%);
+  }
+  .btn-industrial:hover {
+    transform: translateY(-1px);
+    filter: brightness(1.05);
+  }
+  .btn-industrial:active {
+    transform: translateY(3px);
+    box-shadow: 0 1px 0 oklch(0.6 0.14 80);
+  }
+  .btn-steel {
+    @apply inline-flex items-center justify-center gap-2 rounded-md px-4 py-2.5 font-display text-lg font-bold uppercase tracking-wide transition-all duration-150;
+    background: var(--color-secondary);
+    color: var(--color-secondary-foreground);
+    border: 1px solid var(--color-steel-light);
+    box-shadow: 0 3px 0 oklch(0.2 0.02 240);
+  }
+  .btn-steel:hover {
+    border-color: var(--color-primary);
+  }
+  .btn-steel[data-active="true"] {
+    background: var(--color-primary);
+    color: var(--color-primary-foreground);
+    border-color: var(--color-primary);
+  }
+  .keycap {
+    @apply inline-flex min-w-7 items-center justify-center rounded px-1.5 py-0.5 text-xs font-bold;
+    font-family: var(--font-mono);
+    background: oklch(0.92 0.01 90);
+    color: var(--color-primary-foreground);
+    box-shadow: 0 2px 0 oklch(0.55 0.01 90);
+  }
+}
+
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(-10px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+@keyframes pulse-danger {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.45;
+  }
+}
+@keyframes star-pop {
+  0% {
+    transform: scale(0) rotate(-30deg);
+    opacity: 0;
+  }
+  70% {
+    transform: scale(1.25) rotate(8deg);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1) rotate(0);
+  }
+}
+.animate-toast-in {
+  animation: toast-in 0.25s ease-out both;
+}
+.animate-danger {
+  animation: pulse-danger 0.6s ease-in-out infinite;
+}
+.animate-star {
+  animation: star-pop 0.5s cubic-bezier(0.2, 1.4, 0.4, 1) both;
+}
+
+/* Unlayered so shadcn variant utilities (bg-background etc.) never hide the base look. */
+.btn-industrial,
+.btn-industrial:hover {
+  background: var(--color-primary);
+  color: var(--color-primary-foreground);
+  border: 2px solid oklch(0.6 0.14 80);
+}
+.btn-industrial svg {
+  color: var(--color-primary-foreground);
+}
+.btn-industrial:hover {
+  filter: brightness(1.08);
+  transform: translateY(-1px);
+}
+.btn-industrial:focus-visible,
+.btn-steel:focus-visible {
+  outline: 3px solid var(--color-foreground);
+  outline-offset: 3px;
+}
+.btn-industrial:disabled,
+.btn-steel:disabled {
+  opacity: 0.5;
+  filter: grayscale(0.4);
+  transform: none;
+  cursor: not-allowed;
+}
+.btn-steel,
+.btn-steel:hover {
+  background: var(--color-secondary);
+  color: var(--color-secondary-foreground);
+}
+.btn-steel:hover {
+  border-color: var(--color-primary);
+}
+.btn-steel[data-active="true"] {
+  background: var(--color-primary);
+  color: var(--color-primary-foreground);
+  border-color: var(--color-primary);
+}
